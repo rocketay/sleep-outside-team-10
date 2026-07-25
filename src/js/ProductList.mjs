@@ -3,8 +3,8 @@ import { renderListWithTemplate } from "./utils.mjs";
 // template function: returns the HTML string for a single product card
 function productCardTemplate(product) {
   return `<li class="product-card">
-    <a href="product_pages/?product=${product.Id}">
-      <img src="${product.Image}" alt="${product.Name}" />
+    <a href="../product_pages/?product=${product.Id}">
+      <img src="${product.Images.PrimaryMedium}" alt="${product.Name}" />
       <h3 class="card__brand">${product.Brand.Name}</h3>
       <h2 class="card__name">${product.NameWithoutBrand}</h2>
       <p class="product-card__price">$${product.FinalPrice}</p>
@@ -23,7 +23,7 @@ export default class ProductList {
 
   async init() {
     // get the list of products from the data source
-    this.products = await this.dataSource.getData();
+    this.products = await this.dataSource.getData(this.category);
     // render the list
     this.renderList(this.products);
   }
