@@ -301,3 +301,22 @@ footer {
   margin-top: 0.5rem;
   font-weight: bold;
 }
+
+/* Standardize product card images so all cards align */
+.product-list .product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-list .product-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-list .product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background-color: #fff;
+}
