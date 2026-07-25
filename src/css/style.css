@@ -261,3 +261,43 @@ footer {
   font-size: var(--small-font);
   padding: 1em;
 }
+
+/* Product categories on the home page */
+.categories {
+  padding: 1rem;
+}
+
+.category-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.category-list li {
+  flex: 1 1 120px;
+  max-width: 150px;
+  text-align: center;
+}
+
+.category-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-list img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.category-list p {
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
