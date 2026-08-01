@@ -1,4 +1,5 @@
 import { setLocalStorage, getLocalStorage, alertMessage } from "./utils.mjs";
+import { getComments, addComment as saveComment } from "./Comments.mjs";
 
 export default class ProductDetails {
   constructor(productId, dataSource) {
@@ -18,6 +19,12 @@ export default class ProductDetails {
     document
       .getElementById("addToCart")
       .addEventListener("click", this.addProductToCart.bind(this));
+
+    // I want my comments loaded and my form wired up as soon as the page is ready
+    this.renderComments();
+    document
+      .getElementById("commentForm")
+      .addEventListener("submit", this.submitComment.bind(this));
   }
 
   addProductToCart() {
@@ -34,6 +41,41 @@ export default class ProductDetails {
   renderProductDetails() {
     productDetailsTemplate(this.product);
   }
+
+  // I only need the form values here, not the whole page reloading,
+  // so I stop the default submit and save the comment myself.
+  submitComment(event) {
+    event.preventDefault();
+    const form = event.target;
+    const name = form.name.value.trim();
+    const text = form.text.value.trim();
+    saveComment(this.productId, name, text);
+    form.reset();
+    this.renderComments();
+  }
+
+  renderComments() {
+    const comments = getComments(this.productId);
+    const list = document.querySelector(".comment-list");
+    list.innerHTML = comments.map(commentTemplate).join("");
+  }
+}
+
+// I escape whatever a customer types so a comment can never inject
+// its own HTML into my page.
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function commentTemplate(comment) {
+  const postedOn = new Date(comment.date).toLocaleDateString();
+  return `<li class="comment">
+    <p class="comment__author">${escapeHtml(comment.name)}</p>
+    <p class="comment__date">${postedOn}</p>
+    <p class="comment__text">${escapeHtml(comment.text)}</p>
+  </li>`;
 }
 
 function productDetailsTemplate(product) {
