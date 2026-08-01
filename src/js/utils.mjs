@@ -29,6 +29,37 @@ export function getParam(param) {
   return product;
 }
 
+// remove any alert messages currently on the page
+export function removeAllAlerts() {
+  document.querySelectorAll(".alert").forEach((alert) => alert.remove());
+}
+
+// display a dismissible alert message at the top of <main>.
+// scroll defaults to true so mobile users always see the message.
+export function alertMessage(message, scroll = true) {
+  removeAllAlerts();
+
+  const alert = document.createElement("div");
+  alert.classList.add("alert");
+
+  const text = document.createElement("p");
+  text.textContent = message;
+  alert.appendChild(text);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.classList.add("alert__close");
+  closeBtn.textContent = "X";
+  closeBtn.addEventListener("click", () => alert.remove());
+  alert.appendChild(closeBtn);
+
+  const main = document.querySelector("main");
+  main.prepend(alert);
+
+  if (scroll) {
+    window.scrollTo(0, 0);
+  }
+}
+
 // render a list of items into a parent element using a template function
 export function renderListWithTemplate(
   templateFn,

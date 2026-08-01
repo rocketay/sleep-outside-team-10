@@ -1,4 +1,4 @@
-import { setLocalStorage, getLocalStorage } from "./utils.mjs";
+import { setLocalStorage, getLocalStorage, alertMessage } from "./utils.mjs";
 
 export default class ProductDetails {
   constructor(productId, dataSource) {
@@ -27,6 +27,8 @@ export default class ProductDetails {
     cart.push(this.product);
     // save the updated array
     setLocalStorage("so-cart", cart);
+    // let the user know the item was added
+    alertMessage(`${this.product.Name} was added to your cart.`, false);
   }
 
   renderProductDetails() {
