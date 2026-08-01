@@ -402,6 +402,57 @@ footer {
   display: inline;
 }
 
+/* I'm using this section for the comments I added on the product detail page */
+.comments {
+  padding: 1em;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+.comment-list {
+  list-style: none;
+  padding: 0;
+  margin: 1em 0;
+}
+
+.comment {
+  border-bottom: 1px solid var(--light-grey);
+  padding: 0.75em 0;
+}
+
+.comment__author {
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+}
+
+.comment__date {
+  font-size: var(--small-font);
+  color: var(--dark-grey);
+  padding: 0;
+  margin: 0.25em 0;
+}
+
+.comment__text {
+  padding: 0;
+  margin: 0.25em 0 0;
+}
+
+.comment-form label {
+  display: block;
+  font-weight: bold;
+  margin-top: 0.75em;
+}
+
+.comment-form input,
+.comment-form textarea {
+  width: 100%;
+  padding: 0.5em;
+  margin-top: 0.25em;
+  font: inherit;
+  border: 1px solid var(--light-grey);
+}
+
 /* Standardize product card images so all cards align */
 .product-list .product-card {
   display: flex;
